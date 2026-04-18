@@ -1,0 +1,6 @@
+*.wasm
+cosmovisor/v*/
+node_modules/
+vendor/
+*.tar.gz
+*.zip

@@ -1,0 +1,49 @@
+package types
+
+import (
+	errorsmod "cosmossdk.io/errors"
+	"cosmossdk.io/math"
+	sdk "github.com/cosmos/cosmos-sdk/types"
+	sdkerrors "github.com/cosmos/cosmos-sdk/types/errors"
+)
+
+var _ sdk.Msg = &MsgRequestBridgeWithdrawal{}
+
+func NewMsgRequestBridgeWithdrawal(creator, userAddress, amount, destinationAddress string) *MsgRequestBridgeWithdrawal {
+	return &MsgRequestBridgeWithdrawal{
+		Creator:            creator,
+		UserAddress:        userAddress,
+		Amount:             amount,
+		DestinationAddress: destinationAddress,
+	}
+}
+
+func (msg *MsgRequestBridgeWithdrawal) ValidateBasic() error {
+	// Validate creator address (contract signer)
+	_, err := sdk.AccAddressFromBech32(msg.Creator)
+	if err != nil {
+		return errorsmod.Wrapf(sdkerrors.ErrInvalidAddress, "invalid creator address (%s)", err)
+	}
+
+	// Validate user address
+	_, err = sdk.AccAddressFromBech32(msg.UserAddress)
+	if err != nil {
+		return errorsmod.Wrapf(sdkerrors.ErrInvalidAddress, "invalid user address (%s)", err)
+	}
+
+	// Validate amount is a positive integer
+	amountInt, ok := math.NewIntFromString(msg.Amount)
+	if !ok {
+		return errorsmod.Wrap(sdkerrors.ErrInvalidRequest, "amount must be a valid integer")
+	}
+	if !amountInt.IsPositive() {
+		return errorsmod.Wrap(sdkerrors.ErrInvalidRequest, "amount must be positive")
+	}
+
+	// Validate destination address is not empty (Ethereum address format not validated here)
+	if len(msg.DestinationAddress) == 0 {
+		return errorsmod.Wrap(sdkerrors.ErrInvalidRequest, "destination address cannot be empty")
+	}
+
+	return nil
+}

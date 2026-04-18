@@ -1,0 +1,1 @@
+74c66cd8b739f3ee71341b13463cd524e6303b970c9a31ae12edb7b5e23d46ea  wrapped_token.wasm

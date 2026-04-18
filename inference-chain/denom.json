@@ -1,0 +1,37 @@
+{
+  "app_state": {
+    "bank": {
+      "denom_metadata": [
+        {
+          "description": "Coins for the Razum network.",
+          "base": "nrazum",
+          "display": "nrazum",
+          "name": "Razum",
+          "symbol": "RZM",
+          "denom_units": [
+            {
+              "denom": "nrazum",
+              "exponent": 0,
+              "aliases": ["nanorazum"]
+            },
+            {
+              "denom": "urazum",
+              "exponent": 3,
+              "aliases": ["microrazum"]
+            },
+            {
+              "denom": "mrazum",
+              "exponent": 6,
+              "aliases": ["millirazum"]
+            },
+            {
+              "denom": "razum",
+              "exponent": 9,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

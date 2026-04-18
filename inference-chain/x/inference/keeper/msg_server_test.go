@@ -1,0 +1,35 @@
+package keeper_test
+
+import (
+	"testing"
+
+	sdk "github.com/cosmos/cosmos-sdk/types"
+
+	"github.com/stretchr/testify/require"
+
+	keepertest "github.com/the-razum/razum-chain/testutil/keeper"
+	"github.com/the-razum/razum-chain/x/inference/keeper"
+	"github.com/the-razum/razum-chain/x/inference/types"
+)
+
+func setupMsgServer(t testing.TB) (keeper.Keeper, types.MsgServer, sdk.Context) {
+	k, ctx := keepertest.InferenceKeeper(t)
+	return k, setupMsgServerWithKeeper(k), ctx
+}
+
+func setupMsgServerWithKeeper(k keeper.Keeper) types.MsgServer {
+	return keeper.NewMsgServerImpl(k)
+}
+
+func setupKeeperWithMocks(t testing.TB) (keeper.Keeper, types.MsgServer, sdk.Context, *keepertest.InferenceMocks) {
+	k, ctx, mock := keepertest.InferenceKeeperReturningMocks(t)
+	sdk.GetConfig().SetBech32PrefixForAccount("razum", "razum")
+	return k, keeper.NewMsgServerImpl(k), ctx, &mock
+}
+
+func TestMsgServer(t *testing.T) {
+	k, ms, ctx := setupMsgServer(t)
+	require.NotNil(t, ms)
+	require.NotNil(t, ctx)
+	require.NotEmpty(t, k)
+}
